@@ -1,6 +1,6 @@
 # 01: Walking skeleton: home page lists decks
 
-**What to build:** The app runs locally and the home page shows every deck from Supabase, read on the server. If there are no decks, it shows a message inviting the learner to create the first one. This sets up the project, the database schema and the server-only database access that every later ticket builds on. See the spec: `.scratch/studysprint-mvp/spec.md`.
+**What to build:** The app runs locally and the home page shows every deck from Supabase, read on the server. If there are no decks, it shows a message inviting the learner to create the first one. This sets up the project, the database schema and the server-only database access that every later ticket builds on. See the PRD: `docs/PRD.md`.
 
 **Blocked by:** None (can start immediately).
 

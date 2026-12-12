@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Leitner rules (from the spec):
+Leitner rules (from the PRD, `docs/PRD.md`):
 - Boxes run from 1 to 5, and new cards start in box 1.
 - Correct moves the card up one box. A card in box 5 stays in box 5.
 - Wrong sends the card to box 1.
