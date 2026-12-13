@@ -2,7 +2,7 @@
 
 **What to build:** A learner opens a deck and sees its name and every card's front, back and current box. They can add a card with a front and a back. New cards start in box 1 and appear right away. Invalid input shows errors next to the fields. The page links to Study.
 
-**Blocked by:** 03 (Create a deck).
+**Blocked by:** [03: Create a deck](03-create-a-deck.md)
 
 **Status:** ready-for-agent
 

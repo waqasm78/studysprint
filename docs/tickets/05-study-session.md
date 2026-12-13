@@ -2,7 +2,7 @@
 
 **What to build:** A learner studies a deck. Cards appear lowest box first, each card once. The learner sees the front, clicks "Show answer", then grades themselves with "Got it" or "Missed it". Each answer updates the card's Leitner box straight away. After the last card, a summary shows how many were right and wrong.
 
-**Blocked by:** 04 (Deck page: list and add cards).
+**Blocked by:** [04: Deck page: list and add cards](04-deck-page-list-and-add-cards.md)
 
 **Status:** ready-for-agent
 

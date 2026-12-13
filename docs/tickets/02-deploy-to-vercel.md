@@ -2,7 +2,7 @@
 
 **What to build:** The app is live on a public Vercel URL, and the home page shows the deck list from the production Supabase database. Doing this early means deploy problems show up before the feature work is finished.
 
-**Blocked by:** 01 (Walking skeleton: home page lists decks).
+**Blocked by:** [01: Walking skeleton: home page lists decks](01-walking-skeleton.md)
 
 **Status:** ready-for-agent
 

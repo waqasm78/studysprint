@@ -2,7 +2,7 @@
 
 **What to build:** On the home page, a learner types a deck name and submits the form. The deck is saved and appears in the list right away, linking to its deck page. Invalid names show an error next to the field, and the typed input is kept.
 
-**Blocked by:** 01 (Walking skeleton: home page lists decks).
+**Blocked by:** [01: Walking skeleton: home page lists decks](01-walking-skeleton.md)
 
 **Status:** ready-for-agent
 
