@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import * as db from "@/lib/db";
 import { validateDeckInput, type DeckInput } from "@/lib/domain/deck";
 import { validateCardInput, type CardInput } from "@/lib/domain/card";
+import { nextBox } from "@/lib/domain/study";
 
 export type CreateDeckState = {
   errors: Partial<Record<keyof DeckInput, string>>;
@@ -53,4 +54,21 @@ export async function createCard(
   await db.createCard(deckId, result.value.front, result.value.back);
   revalidatePath(`/decks/${deckId}`);
   return { errors: {}, values: { front: "", back: "" } };
+}
+
+// The client only says which card and whether it was right. The new box is
+// always computed here from the box stored in the database.
+export async function recordAnswer(
+  cardId: string,
+  correct: boolean,
+): Promise<void> {
+  if (typeof cardId !== "string" || typeof correct !== "boolean") {
+    throw new Error("Invalid answer");
+  }
+
+  const card = await db.getCard(cardId);
+  if (!card) throw new Error("Card not found");
+
+  await db.updateCardBox(card.id, nextBox(card.box, correct));
+  revalidatePath(`/decks/${card.deck_id}`);
 }

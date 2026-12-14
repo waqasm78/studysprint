@@ -90,3 +90,19 @@ export async function createCard(
   if (error) throw new Error(`Failed to create card: ${error.message}`);
   return data;
 }
+
+export async function getCard(id: string): Promise<Card | null> {
+  const { data, error } = await db()
+    .from("cards")
+    .select(CARD_COLUMNS)
+    .eq("id", id)
+    .maybeSingle();
+  if (error?.code === INVALID_UUID) return null;
+  if (error) throw new Error(`Failed to get card: ${error.message}`);
+  return data;
+}
+
+export async function updateCardBox(id: string, box: number): Promise<void> {
+  const { error } = await db().from("cards").update({ box }).eq("id", id);
+  if (error) throw new Error(`Failed to update card box: ${error.message}`);
+}
