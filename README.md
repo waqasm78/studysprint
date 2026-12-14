@@ -28,6 +28,24 @@ and anyone can see and change them.
 Row Level Security is on for every table with no policies, so only server code using
 the secret key can read or write data.
 
+## Deploy to Vercel
+
+Live: https://studysprint-mwaqas.vercel.app/
+
+1. Create a production Supabase project and run `supabase/migrations/0001_init.sql`
+   in its SQL editor.
+2. In Vercel, import the GitHub repo. It detects Next.js; keep the default build settings.
+3. In Project Settings → Environment Variables, add these for Production and Preview:
+   - `SUPABASE_URL`
+   - `SUPABASE_SECRET_KEY`
+
+   Never prefix them with `NEXT_PUBLIC_`; that would expose them to the browser.
+4. Deploy, open the URL, and check that the home page shows the deck list or the
+   empty-state message.
+
+Pushes to `main` deploy to production; other branches get preview deploys.
+When you add a new migration, run it on the production database too.
+
 ## Commands
 
 | Command         | What it does              |

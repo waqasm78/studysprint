@@ -4,10 +4,10 @@
 
 **Blocked by:** [01: Walking skeleton: home page lists decks](01-walking-skeleton.md)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Vercel project linked to the repo, with environment variables set in Vercel.
-- [ ] `SUPABASE_SECRET_KEY` is not exposed to the browser (no `NEXT_PUBLIC_` prefix).
-- [ ] The migration from 01 has been applied to the production Supabase database.
-- [ ] The live URL loads the home page and shows the deck list or the empty-state message.
-- [ ] The README lists the deploy steps and the required environment variable names, without values.
+- [x] Vercel project linked to the repo, with environment variables set in Vercel.
+- [x] `SUPABASE_SECRET_KEY` is not exposed to the browser (no `NEXT_PUBLIC_` prefix).
+- [x] The migration from 01 has been applied to the production Supabase database.
+- [x] The live URL loads the home page and shows the deck list or the empty-state message.
+- [x] The README lists the deploy steps and the required environment variable names, without values.
