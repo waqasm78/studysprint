@@ -37,6 +37,15 @@ describe("orderForStudy", () => {
     expect(orderForStudy(cards).map((c) => c.id)).toEqual(["b", "d", "a", "c"]);
   });
 
+  it("given cards in boxes 3, 1, 2, the next card is the box-1 card", () => {
+    const cards = [
+      card("three", 3, "2026-01-01T00:00:00Z"),
+      card("one", 1, "2026-01-02T00:00:00Z"),
+      card("two", 2, "2026-01-03T00:00:00Z"),
+    ];
+    expect(orderForStudy(cards)[0].id).toBe("one");
+  });
+
   it("orders cards in the same box oldest first", () => {
     const cards = [
       card("new", 2, "2026-03-01T00:00:00Z"),
