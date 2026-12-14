@@ -13,7 +13,14 @@ and anyone can see and change them.
 
 1. `npm install`
 2. Create a Supabase project and run `supabase/migrations/0001_init.sql` in its SQL editor.
-3. Copy `.env.example` to `.env.local` and fill in the values from your Supabase project:
+3. Create a `.env.local` file in the project root (it is gitignored, never commit it)
+   with these variables, filled in from your Supabase project:
+
+   ```
+   SUPABASE_URL=
+   SUPABASE_SECRET_KEY=
+   ```
+
    - `SUPABASE_URL`: the project URL
    - `SUPABASE_SECRET_KEY`: the secret key (server-only, never expose it to the browser)
 4. `npm run dev` and open http://localhost:3000

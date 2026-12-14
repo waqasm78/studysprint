@@ -15,7 +15,7 @@
   - [x] RLS enabled on both tables with no policies.
 - [x] The home page lists decks by name, read in a Server Component through the database module.
 - [x] The home page shows an empty-state message when there are no decks.
-- [x] `.env.example` lists the variable names without values.
+- [x] The README lists the environment variable names without values (no separate `.env.example`, by user decision).
 - [x] The README says that all data is shared because there is no login.
 - [x] Verified once: temporarily importing the database module from a `"use client"` component makes `npm run build` fail. Revert the change afterwards.
 - [x] `npm test` (at least one smoke test), `npm run lint` and `npm run build` pass.
