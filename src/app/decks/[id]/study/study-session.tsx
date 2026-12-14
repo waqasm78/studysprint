@@ -1,10 +1,13 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { recordAnswer } from "@/app/actions";
 import { summarise } from "@/lib/domain/study";
+import { primaryButton, secondaryButton } from "@/app/ui/styles";
+import { FlipCard } from "./flip-card";
+import { SessionSummary } from "./session-summary";
+import { StudyProgress } from "./study-progress";
 
 export type SessionCard = { id: string; front: string; back: string };
 
@@ -21,9 +24,6 @@ type Session = {
 function startSession(cards: SessionCard[]): Session {
   return { cards, loadedCards: cards, index: 0, revealed: false, answers: [] };
 }
-
-const buttonClass =
-  "rounded px-4 py-2 text-white disabled:opacity-50";
 
 export function StudySession({
   deckId,
@@ -70,74 +70,65 @@ export function StudySession({
   if (session.index >= session.cards.length) {
     const { right, wrong } = summarise(session.answers);
     return (
-      <section className="flex flex-col items-start gap-4">
-        <h2 className="text-xl font-medium">Session complete</h2>
-        <p>
-          Right: <strong>{right}</strong> · Wrong: <strong>{wrong}</strong>
-        </p>
-        <div className="flex gap-3">
-          <button
-            type="button"
-            onClick={studyAgain}
-            disabled={pending}
-            className={`${buttonClass} bg-zinc-900`}
-          >
-            {pending ? "Loading..." : "Study again"}
-          </button>
-          <Link
-            href={`/decks/${deckId}`}
-            className="rounded border border-zinc-300 px-4 py-2"
-          >
-            Back to deck
-          </Link>
-        </div>
-      </section>
+      <SessionSummary
+        right={right}
+        wrong={wrong}
+        deckId={deckId}
+        pending={pending}
+        onStudyAgain={studyAgain}
+      />
     );
   }
 
   const card = session.cards[session.index];
   return (
-    <section className="flex flex-col gap-4">
-      <p className="text-sm text-zinc-600">
-        Card {session.index + 1} of {session.cards.length}
-      </p>
-      <div className="rounded border border-zinc-200 p-6">
-        <p className="text-lg font-medium">{card.front}</p>
-        {session.revealed && (
-          <p className="mt-4 border-t border-zinc-200 pt-4 text-zinc-700">
-            {card.back}
-          </p>
-        )}
+    <section className="flex flex-1 flex-col gap-6">
+      <StudyProgress current={session.index + 1} total={session.cards.length} />
+      <div className="flex flex-1 items-center">
+        {/* A new key per card, so the next card starts on its front
+            instead of flipping back and showing its answer. */}
+        <FlipCard
+          key={card.id}
+          front={card.front}
+          back={card.back}
+          revealed={session.revealed}
+        />
       </div>
       {session.revealed ? (
-        <div className="flex gap-3">
-          <button
-            type="button"
-            onClick={() => answer(card.id, true)}
-            disabled={pending}
-            className={`${buttonClass} bg-green-700`}
-          >
-            Got it
-          </button>
+        <div
+          role="group"
+          aria-label="How did you do?"
+          tabIndex={-1}
+          autoFocus
+          className="grid grid-cols-2 gap-3 outline-none"
+        >
           <button
             type="button"
             onClick={() => answer(card.id, false)}
             disabled={pending}
-            className={`${buttonClass} bg-red-700`}
+            className={`${secondaryButton} min-h-14 text-lg`}
           >
             Missed it
+          </button>
+          <button
+            type="button"
+            onClick={() => answer(card.id, true)}
+            disabled={pending}
+            className={`${primaryButton} min-h-14 text-lg`}
+          >
+            Got it
           </button>
         </div>
       ) : (
         <button
           type="button"
           onClick={() => setSession((s) => ({ ...s, revealed: true }))}
-          className={`${buttonClass} self-start bg-zinc-900`}
+          className={`${primaryButton} min-h-14 w-full text-lg`}
         >
           Show answer
         </button>
       )}
-      <p aria-live="polite" className="text-sm text-red-600">
+      <p aria-live="polite" className="min-h-5 text-center text-sm text-red-700">
         {error}
       </p>
     </section>

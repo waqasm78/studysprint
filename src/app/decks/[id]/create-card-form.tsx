@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { createCard, type CreateCardState } from "@/app/actions";
 import { CARD_TEXT_MAX, type CardInput } from "@/lib/domain/card";
+import { errorText, inputClass, primaryButton } from "@/app/ui/styles";
 
 const initialState: CreateCardState = {
   errors: {},
@@ -34,9 +35,9 @@ function Field({
         defaultValue={state.values[name]}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className="rounded border border-zinc-300 px-3 py-2"
+        className={inputClass}
       />
-      <p id={`${id}-error`} aria-live="polite" className="text-sm text-red-600">
+      <p id={`${id}-error`} aria-live="polite" className={errorText}>
         {error}
       </p>
     </div>
@@ -50,14 +51,14 @@ export function CreateCardForm({ deckId }: { deckId: string }) {
   );
 
   return (
-    <form action={formAction} className="mb-8 flex flex-col gap-2">
-      <h2 className="text-xl font-medium">Add a card</h2>
+    <form action={formAction} className="mb-10 flex flex-col gap-2 rounded-2xl border border-line bg-paper p-5">
+      <h2 className="text-lg font-medium">Add a card</h2>
       <Field name="front" label="Front" state={state} />
       <Field name="back" label="Back" state={state} />
       <button
         type="submit"
         disabled={pending}
-        className="self-start rounded bg-zinc-900 px-4 py-2 text-white disabled:opacity-50"
+        className={`${primaryButton} sm:self-start`}
       >
         {pending ? "Adding..." : "Add card"}
       </button>

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { listDecks } from "@/lib/db";
+import { pageClass } from "@/app/ui/styles";
 import { CreateDeckForm } from "./create-deck-form";
 
 async function DeckList() {
@@ -10,21 +11,24 @@ async function DeckList() {
 
   if (decks.length === 0) {
     return (
-      <p className="text-zinc-600">
+      <p className="rounded-2xl border border-dashed border-line p-6 text-center text-muted">
         No decks yet. Create your first deck to start studying.
       </p>
     );
   }
 
   return (
-    <ul className="divide-y divide-zinc-200 rounded border border-zinc-200">
+    <ul className="flex flex-col gap-3">
       {decks.map((deck) => (
         <li key={deck.id}>
           <Link
             href={`/decks/${deck.id}`}
-            className="block px-4 py-3 hover:bg-zinc-50 hover:underline"
+            className="flex min-h-14 items-center justify-between gap-4 rounded-2xl border border-line bg-paper px-5 py-4 transition-colors hover:border-accent"
           >
-            {deck.name}
+            <span className="font-medium break-words">{deck.name}</span>
+            <span aria-hidden className="text-accent">
+              →
+            </span>
           </Link>
         </li>
       ))}
@@ -34,11 +38,16 @@ async function DeckList() {
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-6 py-12">
-      <h1 className="mb-6 text-3xl font-semibold">StudySprint</h1>
+    <main className={pageClass}>
+      <header className="mb-8">
+        <h1 className="font-serif text-4xl">StudySprint</h1>
+        <p className="mt-2 text-muted">
+          Small decks, steady progress. The cards you miss come back first.
+        </p>
+      </header>
       <CreateDeckForm />
-      <h2 className="mb-3 text-xl font-medium">Decks</h2>
-      <Suspense fallback={<p className="text-zinc-500">Loading decks...</p>}>
+      <h2 className="mb-3 text-lg font-medium">Decks</h2>
+      <Suspense fallback={<p className="text-muted">Loading decks...</p>}>
         <DeckList />
       </Suspense>
     </main>
