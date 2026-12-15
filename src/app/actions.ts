@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import * as db from "@/lib/db";
 import { validateDeckInput, type DeckInput } from "@/lib/domain/deck";
 import { validateCardInput, type CardInput } from "@/lib/domain/card";
@@ -71,4 +72,13 @@ export async function recordAnswer(
 
   await db.updateCardBox(card.id, nextBox(card.box, correct));
   revalidatePath(`/decks/${card.deck_id}`);
+}
+
+// Deleting a deck that is already gone is fine: either way we go home.
+export async function deleteDeck(deckId: string): Promise<void> {
+  if (typeof deckId !== "string") throw new Error("Invalid deck id");
+
+  await db.deleteDeck(deckId);
+  revalidatePath("/");
+  redirect("/");
 }

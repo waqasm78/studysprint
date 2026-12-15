@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateDeckInput } from "../../src/lib/domain/deck";
+import { deleteDeckPrompt, validateDeckInput } from "../../src/lib/domain/deck";
 
 describe("validateDeckInput", () => {
   it("returns a valid name trimmed", () => {
@@ -34,5 +34,25 @@ describe("validateDeckInput", () => {
       ok: true,
       value: { name },
     });
+  });
+});
+
+describe("deleteDeckPrompt", () => {
+  it("says the deck has no cards when it is empty", () => {
+    expect(deleteDeckPrompt("Spanish", 0)).toBe(
+      "Delete “Spanish”? It has no cards.",
+    );
+  });
+
+  it("uses the singular for one card", () => {
+    expect(deleteDeckPrompt("Spanish", 1)).toBe(
+      "Delete “Spanish” and its 1 card?",
+    );
+  });
+
+  it("uses the plural for several cards", () => {
+    expect(deleteDeckPrompt("Spanish", 12)).toBe(
+      "Delete “Spanish” and its 12 cards?",
+    );
   });
 });

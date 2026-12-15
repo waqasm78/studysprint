@@ -21,3 +21,10 @@ export function validateDeckInput(name: string): ValidationResult<DeckInput> {
   }
   return { ok: true, value: { name: trimmed } };
 }
+
+// The "Are you sure?" text shown before a deck and its cards are deleted.
+export function deleteDeckPrompt(name: string, cardCount: number): string {
+  if (cardCount === 0) return `Delete “${name}”? It has no cards.`;
+  const cards = cardCount === 1 ? "1 card" : `${cardCount} cards`;
+  return `Delete “${name}” and its ${cards}?`;
+}

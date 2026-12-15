@@ -126,3 +126,10 @@ export async function listCardBoxes(): Promise<CardBox[]> {
     if (data.length < PAGE_SIZE) return rows;
   }
 }
+
+// Cards go too, via "on delete cascade". An invalid uuid deletes nothing.
+export async function deleteDeck(id: string): Promise<void> {
+  const { error } = await db().from("decks").delete().eq("id", id);
+  if (error?.code === INVALID_UUID) return;
+  if (error) throw new Error(`Failed to delete deck: ${error.message}`);
+}

@@ -5,7 +5,9 @@ import { getDeck, listCards, type Card } from "@/lib/db";
 import { countByBox } from "@/lib/domain/study";
 import { BoxCountPills } from "@/app/ui/box-counts";
 import { pageClass, primaryButton, textLink } from "@/app/ui/styles";
+import { deleteDeckPrompt } from "@/lib/domain/deck";
 import { CreateCardForm } from "./create-card-form";
+import { DeleteDeckButton } from "./delete-deck-button";
 
 function CardList({ cards }: { cards: Card[] }) {
   if (cards.length === 0) {
@@ -55,6 +57,12 @@ async function DeckView({ params }: { params: Promise<{ id: string }> }) {
       <h2 className="mb-3 text-lg font-medium">Cards</h2>
       <BoxCountPills counts={countByBox(cards)} />
       <CardList cards={cards} />
+      <div className="mt-12 border-t border-line pt-6">
+        <DeleteDeckButton
+          deckId={deck.id}
+          prompt={deleteDeckPrompt(deck.name, cards.length)}
+        />
+      </div>
     </>
   );
 }
