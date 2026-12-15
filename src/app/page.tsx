@@ -1,13 +1,17 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
-import { listDecks } from "@/lib/db";
+import { listCardBoxes, listDecks } from "@/lib/db";
+import { countByBox, countByBoxPerDeck } from "@/lib/domain/study";
+import { BoxCountStrip } from "@/app/ui/box-counts";
 import { pageClass } from "@/app/ui/styles";
 import { CreateDeckForm } from "./create-deck-form";
 
 async function DeckList() {
   await connection();
-  const decks = await listDecks();
+  const [decks, boxes] = await Promise.all([listDecks(), listCardBoxes()]);
+  const countsByDeck = countByBoxPerDeck(boxes);
+  const noCards = countByBox([]);
 
   if (decks.length === 0) {
     return (
@@ -25,9 +29,12 @@ async function DeckList() {
             href={`/decks/${deck.id}`}
             className="flex min-h-14 items-center justify-between gap-4 rounded-2xl border border-line bg-paper px-5 py-4 transition-colors hover:border-accent"
           >
-            <span className="font-medium break-words">{deck.name}</span>
-            <span aria-hidden className="text-accent">
-              →
+            <span className="min-w-0 font-medium break-words">{deck.name}</span>
+            <span className="flex shrink-0 items-center gap-3">
+              <BoxCountStrip counts={countsByDeck.get(deck.id) ?? noCards} />
+              <span aria-hidden className="text-accent">
+                →
+              </span>
             </span>
           </Link>
         </li>

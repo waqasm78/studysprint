@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDeck, listCards, type Card } from "@/lib/db";
+import { countByBox } from "@/lib/domain/study";
+import { BoxCountPills } from "@/app/ui/box-counts";
 import { pageClass, primaryButton, textLink } from "@/app/ui/styles";
 import { CreateCardForm } from "./create-card-form";
 
@@ -51,6 +53,7 @@ async function DeckView({ params }: { params: Promise<{ id: string }> }) {
       </div>
       <CreateCardForm deckId={deck.id} />
       <h2 className="mb-3 text-lg font-medium">Cards</h2>
+      <BoxCountPills counts={countByBox(cards)} />
       <CardList cards={cards} />
     </>
   );
