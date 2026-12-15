@@ -3,10 +3,7 @@
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
 import { deleteDeck } from "@/app/actions";
-import { secondaryButton } from "@/app/ui/styles";
-
-const dangerButton =
-  "inline-flex min-h-12 items-center justify-center rounded-xl bg-red-700 px-5 font-medium text-white transition-colors hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50";
+import { dangerButton, dangerTextLink, secondaryButton } from "@/app/ui/styles";
 
 function ConfirmButton() {
   const { pending } = useFormStatus();
@@ -32,7 +29,7 @@ export function DeleteDeckButton({
       <button
         type="button"
         onClick={() => setConfirming(true)}
-        className="inline-flex min-h-11 items-center text-muted hover:text-red-700"
+        className={dangerTextLink}
       >
         Delete deck
       </button>

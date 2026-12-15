@@ -6,9 +6,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] Workflow lives at `.github/workflows/test.yml`.
-- [ ] Triggers on every push (all branches).
-- [ ] Runs on `ubuntu-latest` with Node 24 via `actions/setup-node`, using the npm cache.
-- [ ] Installs with `npm ci`, then runs `npm test`.
-- [ ] Needs no secrets: the tests only cover pure domain modules, never Supabase.
-- [ ] Manual check: after pushing, the run shows green on GitHub.
+- [x] Workflow lives at `.github/workflows/test.yml`.
+- [x] Triggers on every push (all branches).
+- [x] Runs on `ubuntu-latest` with Node 24 via `actions/setup-node`, using the npm cache.
+- [x] Installs with `npm ci`, then runs `npm test`.
+- [x] Needs no secrets: the tests only cover pure domain modules, never Supabase.
+- [x] Manual check: after pushing, the run shows green on GitHub.

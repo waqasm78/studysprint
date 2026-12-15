@@ -16,3 +16,9 @@ export const inputClass =
 export const errorText = "min-h-5 text-sm text-red-700";
 
 export const pageClass = "mx-auto w-full max-w-2xl px-5 py-8 sm:py-12";
+
+// Destructive actions, e.g. deleting a deck.
+export const dangerButton = `${buttonBase} bg-red-700 text-white hover:bg-red-800`;
+
+export const dangerTextLink =
+  "inline-flex min-h-11 items-center text-muted hover:text-red-700";

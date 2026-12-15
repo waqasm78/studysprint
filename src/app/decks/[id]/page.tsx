@@ -2,10 +2,10 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDeck, listCards, type Card } from "@/lib/db";
+import { deleteDeckPrompt } from "@/lib/domain/deck";
 import { countByBox } from "@/lib/domain/study";
 import { BoxCountPills } from "@/app/ui/box-counts";
 import { pageClass, primaryButton, textLink } from "@/app/ui/styles";
-import { deleteDeckPrompt } from "@/lib/domain/deck";
 import { CreateCardForm } from "./create-card-form";
 import { DeleteDeckButton } from "./delete-deck-button";
 

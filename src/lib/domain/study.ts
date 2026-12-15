@@ -36,13 +36,21 @@ export type BoxNumber = 1 | 2 | 3 | 4 | 5;
 export type BoxCounts = Record<BoxNumber, number>;
 export const BOXES: readonly BoxNumber[] = [1, 2, 3, 4, 5];
 
+// A row from the cards table: which deck a card is in, and its box.
+export type DeckCardBox = { deck_id: string; box: number };
+
 function isBox(box: number): box is BoxNumber {
-  return Number.isInteger(box) && box >= MIN_BOX && box <= MAX_BOX;
+  return (BOXES as readonly number[]).includes(box);
+}
+
+// A fresh all-zero count, so callers can change it safely.
+export function emptyBoxCounts(): BoxCounts {
+  return Object.fromEntries(BOXES.map((box) => [box, 0])) as BoxCounts;
 }
 
 // Always returns all five boxes, with 0 for empty ones.
 export function countByBox(cards: readonly { box: number }[]): BoxCounts {
-  const counts: BoxCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  const counts = emptyBoxCounts();
   for (const { box } of cards) {
     if (isBox(box)) counts[box] += 1;
   }
@@ -51,9 +59,9 @@ export function countByBox(cards: readonly { box: number }[]): BoxCounts {
 
 // Decks with no cards are absent from the map.
 export function countByBoxPerDeck(
-  rows: readonly { deck_id: string; box: number }[],
+  rows: readonly DeckCardBox[],
 ): Map<string, BoxCounts> {
-  const byDeck = new Map<string, { box: number }[]>();
+  const byDeck = new Map<string, DeckCardBox[]>();
   for (const row of rows) {
     const list = byDeck.get(row.deck_id) ?? [];
     list.push(row);

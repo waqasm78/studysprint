@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { DeckCardBox } from "@/lib/domain/study";
 
 export type Deck = { id: string; name: string; created_at: string };
 
@@ -107,14 +108,12 @@ export async function updateCardBox(id: string, box: number): Promise<void> {
   if (error) throw new Error(`Failed to update card box: ${error.message}`);
 }
 
-export type CardBox = { deck_id: string; box: number };
-
 // Supabase caps each response at 1000 rows by default, so read in pages.
 const PAGE_SIZE = 1000;
 
 // One query for the whole home page, instead of one per deck.
-export async function listCardBoxes(): Promise<CardBox[]> {
-  const rows: CardBox[] = [];
+export async function listCardBoxes(): Promise<DeckCardBox[]> {
+  const rows: DeckCardBox[] = [];
   for (let from = 0; ; from += PAGE_SIZE) {
     const { data, error } = await db()
       .from("cards")

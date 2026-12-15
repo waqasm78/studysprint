@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { countByBox, countByBoxPerDeck } from "../../src/lib/domain/study";
+import {
+  countByBox,
+  countByBoxPerDeck,
+  emptyBoxCounts,
+} from "../../src/lib/domain/study";
 
 const EMPTY = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
 
@@ -57,5 +61,17 @@ describe("countByBoxPerDeck", () => {
   it("leaves out decks with no cards", () => {
     const counts = countByBoxPerDeck([{ deck_id: "a", box: 1 }]);
     expect(counts.has("empty-deck")).toBe(false);
+  });
+});
+
+describe("emptyBoxCounts", () => {
+  it("gives zero for all five boxes", () => {
+    expect(emptyBoxCounts()).toEqual(EMPTY);
+  });
+
+  it("returns a fresh object each time", () => {
+    const a = emptyBoxCounts();
+    a[3] = 7;
+    expect(emptyBoxCounts()).toEqual(EMPTY);
   });
 });
