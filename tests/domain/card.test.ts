@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateCardInput } from "./card";
+import { validateCardInput } from "../../src/lib/domain/card";
 
 describe("validateCardInput", () => {
   it("returns a valid front and back trimmed", () => {

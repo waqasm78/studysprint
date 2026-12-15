@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextBox, orderForStudy, summarise } from "./study";
+import { nextBox, orderForStudy, summarise } from "../../src/lib/domain/study";
 
 describe("nextBox", () => {
   it.each([

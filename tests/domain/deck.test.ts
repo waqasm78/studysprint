@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateDeckInput } from "./deck";
+import { validateDeckInput } from "../../src/lib/domain/deck";
 
 describe("validateDeckInput", () => {
   it("returns a valid name trimmed", () => {
